@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>華語教學備課系統整合首頁（全工具單檔版）</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c6660;
+      --accent: #1d5c4b;
+      --accent-soft: #e6f0ec;
+      --warm: #9c4a27;
+      --warm-soft: #faece6;
+      --border: #dfe4df;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.8vw, 36px);
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .nav-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .nav-group-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 4px 4px 8px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fcfcfb;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .tab-btn.adv.active {
+      background: var(--warm);
+      border-color: var(--warm);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+
+    .panel .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: #fcfcfb;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    button.primary {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    button.secondary {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .status {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    pre, .box {
+      margin: 14px 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #18201c;
+      color: #eef5f1;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .light-box {
+      margin-top: 14px;
+      background: #fcfcfb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .link-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .link-pills a {
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media print {
+      header.hero, .nav-bar, .input-area, .actions, footer { display: none; }
+      body { background: #fff; }
+      .panel { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">單一 HTML 整合版</span>
+        <span class="badge warm">含 8 個互動備課工具</span>
+      </div>
+      <h1>華語教學備課系統整合首頁</h1>
+      <p class="subtitle">
+        只要這一個網頁就能切換使用基礎必備五項工具與進階自主發想工具，涵蓋生詞與語法簡報提示詞、示意表徵、教材等級比對、Information Gap 工作單及聽說／語用／偏誤輔助功能。
+      </p>
+    </header>
+
+    <nav class="nav-bar" aria-label="工具切換選單">
+      <div class="nav-group-label">基礎必備 5 項工具</div>
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tool="vocab-prompt">1. 生詞簡報提示詞</button>
+        <button class="tab-btn" data-tool="grammar-prompt">2. 語法點簡報提示詞</button>
+        <button class="tab-btn" data-tool="visual-rep">3. 生詞示意表徵／腳本</button>
+        <button class="tab-btn" data-tool="textbook-level">4. 教材與國教院等級比對</button>
+        <button class="tab-btn" data-tool="info-gap">5. Information Gap 工作單</button>
+      </div>
+      <div class="nav-group-label">進階自主發想工具（L2 痛點切入）</div>
+      <div class="nav-tabs">
+        <button class="tab-btn adv" data-tool="spatial-card">6. 空間方位聽說指令卡</button>
+        <button class="tab-btn adv" data-tool="pragmatic-card">7. 生活溝通語氣與文化卡</button>
+        <button class="tab-btn adv" data-tool="error-check">8. 偏誤與詞彙快速檢核</button>
+      </div>
+    </nav>
+
+    <main id="tool-stage"></main>
+
+    <footer>
+      <span>華語教學備課系統 · 單檔整合版</span>
+      <span>匿名規格版（無姓名、無學號）</span>
+    </footer>
+  </div>
+
+  <script>
+    const stage = document.getElementById("tool-stage");
+    const buttons = document.querySelectorAll(".tab-btn");
+
+    function copyText(text, msgId) {
+      navigator.clipboard.writeText(text).then(() => {
+        const el = document.getElementById(msgId);
+        if (el) el.textContent = "已複製到剪貼簿";
+      });
+    }
+
+    const TOOLS = {
+      "vocab-prompt": () => {
+        stage.innerHTML = `
+          <div class="panel">
+            <h2>1. 生詞簡報製作提示詞生成器</h2>
+            <p class="lead">輸入生詞、程度與視覺風格，一鍵產出可用於 AI 簡報或繪圖的提示詞。</p>
+            <div class="input-area">
+              <div class="grid-2">
+                <div><label>單元主題</label><input id="vp-lesson" value="第十一課 我要租房子" /></div>
+                <div><label>目標生詞</label><input id="vp-vocab" value="租、房東、客廳、廚房、左邊、右邊" /></div>
+                <div><label>學習程度</label>
+                  <select id="vp-level">
+                    <option selected>初級（A1-A2）</option>
+                    <option>中級（B1）</option>
+                    <option>中高級（B2以上）</option>
+                  </select>
+                </div>
+                <div><label>視覺風格</label><input id="vp-style" value="明亮生活插畫風，清晰室內空間與角色互動，字級放大方便投影" /></div>
+              </div>
+              <div class="actions">
+                <button class="primary" onclick="runVocabPrompt()">產生提示詞</button>
+                <button class="secondary" onclick="copyText(document.getElementById('vp-out').textContent, 'vp-msg')">複製提示詞</button>
+                <span id="vp-msg" class="status"></span>
+              </div>
+            </div>
+            <pre id="vp-out"></pre>
+          </div>
+        `;
+        window.runVocabPrompt = () => {
+          const lesson = document.getElementById("vp-lesson").value;
+          const vocab = document.getElementById("vp-vocab").value;
+          const level = document.getElementById("vp-level").value;
+          const style = document.getElementById("vp-style").value;
+          document.getElementById("vp-out").textContent =
+`請為華語課「${lesson}」（程度：${level}）生成生詞教學簡報大綱與逐頁圖像提示詞。
+生詞清單：${vocab}
+視覺與投影要求：${style}。
+每頁請包含：生詞、簡明語意提示、生活例句、課堂互動問句與 AI 繪圖 Prompt。`;
+          document.getElementById("vp-msg").textContent = "";
+        };
+        runVocabPrompt();
+      },
+
+      "grammar-prompt": () => {
+        stage.innerHTML = `
+          <div class="panel">
+            <h2>2. 語法點簡報製作提示詞生成器</h2>
+            <p class="lead">填入句型結構、正例與常見偏誤，產出教學流程與練習提示詞。</p>
+            <div class="input-area">
+              <div class="grid-2">
+                <div><label>語法句型</label><input id="gp-pat" value="地方 + 有 + 人/東西" /></div>
+                <div><label>學習程度</label><input id="gp-lvl" value="初級（A1-A2）" /></div>
+                <div><label>正例示範</label><input id="gp-ex" value="客廳的左邊有一張沙發；廚房右邊有冰箱。" /></div>
+                <div><label>常見偏誤</label><input id="gp-err" value="*沙發有客廳的左邊；*有客廳沙發" /></div>
+              </div>
+              <div class="actions">
+                <button class="primary" onclick="runGrammarPrompt()">產生語法提示詞</button>
+                <button class="secondary" onclick="copyText(document.getElementById('gp-out').textContent, 'gp-msg')">複製提示詞</button>
+                <span id="gp-msg" class="status"></span>
+              </div>
+            </div>
+            <pre id="gp-out"></pre>
+          </div>
+        `;
+        window.runGrammarPrompt = () => {
+          const pat = document.getElementById("gp-pat").value;
+          const lvl = document.getElementById("gp-lvl").value;
+          const ex = document.getElementById("gp-ex").value;
+          const err = document.getElementById("gp-err").value;
+          document.getElementById("gp-out").textContent =
+`請為華語句型「${pat}」（程度：${lvl}）設計一份簡報內容與視覺提示詞。
+正例：${ex}
+常見偏誤：${err}
+請依序輸出：1. 情境導入 2. 句型結構拆解 3. 正例與對比 4. 偏誤提醒 5. 課堂填空與口說練習。`;
+          document.getElementById("gp-msg").textContent = "";
+        };
+        runGrammarPrompt();
+      },
+
+      "visual-rep": () => {
+        stage.innerHTML = `
+          <div class="panel">
+            <h2>3. 生詞示意表徵圖／影片生成器</h2>
+            <p class="lead">針對抽象或空間詞彙，產出圖像提示詞與短影音教學分鏡。</p>
+            <div class="input-area">
+              <div class="grid-3">
+                <div><label>生詞／概念</label><input id="vr-word" value="左邊／右邊、客廳、廚房" /></div>
+                <div><label>表徵類型</label>
+                  <select id="vr-type">
+                    <option selected>靜態示意圖提示詞</option>
+                    <option>30秒短影音分鏡腳本</option>
+                  </select>
+                </div>
+                <div><label>情境說明</label><input id="vr-scene" value="租屋平面圖與看房介紹" /></div>
+              </div>
+              <div class="actions">
+                <button class="primary" onclick="runVisualRep()">生成表徵內容</button>
+                <button class="secondary" onclick="copyText(document.getElementById('vr-out').textContent, 'vr-msg')">複製內容</button>
+                <span id="vr-msg" class="status"></span>
+              </div>
+            </div>
+            <pre id="vr-out"></pre>
+          </div>
+        `;
+        window.runVisualRep = () => {
+          const word = document.getElementById("vr-word").value;
+          const type = document.getElementById("vr-type").value;
+          const scene = document.getElementById("vr-scene").value;
+          document.getElementById("vr-out").textContent =
+`【${type}】目標詞彙：${word}｜情境：${scene}
+- 鏡頭／畫面 1：先呈現完整空間全景，標出客廳與廚房位置。
+- 鏡頭／畫面 2：放大左邊與右邊區域，搭配清楚箭頭或色塊提示，不堆疊過多文字。
+- 鏡頭／畫面 3：帶入生活例句與問答引導，讓學生看圖說出完整句子。`;
+          document.getElementById("vr-msg").textContent = "";
+        };
+        runVisualRep();
+      },
+
+      "textbook-level": () => {
+        stage.innerHTML = `
+          <div class="panel">
+            <h2>4. 教材比對資料庫（／國教院等級比對）</h2>
+            <p class="lead">快速對照生詞課次與教學重點，並提供國家教育研究院與 TOCFL 參考入口。</p>
+            <div class="link-pills">
+              <a href="https://www.naer.edu.tw/" target="_blank" rel="noopener">國家教育研究院官網</a>
+              <a href="https://tocfl.edu.tw/" target="_blank" rel="noopener">華語文能力測驗（TOCFL）官網</a>
+            </div>
+            <table>
+              <thead>
+                <tr><th>生詞</th><th>課次範例</th><th>詞性／搭配重點</th><th>建議課堂活動</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>租</td><td>第十一課 我要租房子</td><td>動詞，常接「房子／房間／套房」</td><td>看屋情境角色扮演</td></tr>
+                <tr><td>房東</td><td>第十一課 我要租房子</td><td>名詞，租屋互動對象</td><td>租客與房東問答練習</td></tr>
+                <tr><td>客廳</td><td>第十一課 我要租房子</td><td>處所詞，常接「有／在」</td><td>室內平面圖標示</td></tr>
+                <tr><td>廚房</td><td>第十一課 我要租房子</td><td>處所詞，可與客廳對比</td><td>Information Gap 找不同</td></tr>
+                <tr><td>左邊／右邊</td><td>第十一課 我要租房子</td><td>方位詞，搭配「地方＋有＋東西」</td><td>聽辨指令與畫圖活動</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      },
+
+      "info-gap": () => {
+        stage.innerHTML = `
+          <div class="panel">
+            <h2>5. Information Gap（資訊差）工作單生成器</h2>
+            <p class="lead">輸入 A/B 雙方的差異資訊，一鍵生成雙人互問互答工作單，支援直接列印。</p>
+            <div class="input-area">
+              <div class="grid-2">
+                <div><label>活動主題</label><input id="ig-topic" value="第十一課 我要租房子 — 找看哪裡有家具？" /></div>
+                <div><label>目標句型</label><input id="ig-gram" value="……的左邊／右邊有……嗎？" /></div>
+              </div>
+              <div class="grid-2" style="margin-top:12px;">
+                <div><label>學生 A 已知資訊（每行一項）</label>
+                  <textarea id="ig-a">客廳的左邊有一張沙發。
+廚房的右邊有一臺冰箱。
+客廳的右邊有什麼？（問學生 B）</textarea>
+                </div>
+                <div><label>學生 B 已知資訊（每行一項）</label>
+                  <textarea id="ig-b">客廳的右邊有一張桌子。
+廚房的左邊有一張小桌子。
+客廳的左邊有什麼？（問學生 A）</textarea>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="primary" onclick="runInfoGap()">生成工作單</button>
+                <button class="secondary" onclick="window.print()">列印工作單</button>
+              </div>
+            </div>
+            <div id="ig-out" class="light-box"></div>
+          </div>
+        `;
+        window.runInfoGap = () => {
+          const topic = document.getElementById("ig-topic").value;
+          const gram = document.getElementById("ig-gram").value;
+          const aLines = document.getElementById("ig-a").value.split("\n").filter(Boolean);
+          const bLines = document.getElementById("ig-b").value.split("\n").filter(Boolean);
+          document.getElementById("ig-out").innerHTML = `
+            <h3 style="margin:0 0 6px;">${topic}</h3>
+            <p style="margin:0 0 12px;color:#5c6660;">句型提示：${gram}</p>
+            <div class="grid-2">
+              <div><strong>學生 A</strong><ul>${aLines.map(x => `<li>${x}</li>`).join("")}</ul></div>
+              <div><strong>學生 B</strong><ul>${bLines.map(x => `<li>${x}</li>`).join("")}</ul></div>
+            </div>
+          `;
+        };
+        runInfoGap();
+      },
+
+      "spatial-card": () => {
+        stage.innerHTML = `
+          <div class="panel">
+            <h2>6. 空間方位「聽說指令與找不同」生成器（進階 A）</h2>
+            <p class="lead">針對 L2 學習者描述空間與方位易卡關的痛點，生成聽辨與口說任務。</p>
+            <div class="input-area">
+              <div class="grid-2">
+                <div><label>空間名稱</label><input id="sp-room" value="客廳與廚房" /></div>
+                <div><label>口說句型鷹架</label><input id="sp-frame" value="［地方］的［左邊／右邊］有［東西］。" /></div>
+              </div>
+              <div style="margin-top:12px;"><label>空間擺設項目（每行一項）</label>
+                <textarea id="sp-items">客廳的左邊有一張沙發
+客廳的右邊有一張桌子
+廚房的左邊有一張小桌子
+廚房的右邊有一臺冰箱</textarea>
+              </div>
+              <div class="actions">
+                <button class="primary" onclick="runSpatial()">產生聽說任務卡</button>
+              </div>
+            </div>
+            <div id="sp-out" class="light-box"></div>
+          </div>
+        `;
+        window.runSpatial = () => {
+          const room = document.getElementById("sp-room").value;
+          const frame = document.getElementById("sp-frame").value;
+          const items = document.getElementById("sp-items").value.split("\n").filter(Boolean);
+          document.getElementById("sp-out").innerHTML = `
+            <p style="margin:0 0 10px;"><strong>${room}</strong>｜句型鷹架：${frame}</p>
+            <ol style="margin:0;padding-left:20px;">
+              ${items.map((it, i) => `<li><strong>第 ${i + 1} 題：</strong>聽指令標示「${it}」，並用完整句子口頭描述。</li>`).join("")}
+            </ol>
+          `;
+        };
+        runSpatial();
+      },
+
+      "pragmatic-card": () => {
+        stage.innerHTML = `
+          <div class="panel">
+            <h2>7. 生活溝通「語氣與文化眉角」情境卡（進階 B）</h2>
+            <p class="lead">協助學習者掌握看屋、租房與日常交涉的自然語氣與禮貌提醒。</p>
+            <div class="input-area">
+              <div class="grid-2">
+                <div><label>溝通情境</label><input id="pr-scene" value="向房東詢問看屋時間與廚房設備" /></div>
+                <div><label>對象關係</label><input id="pr-role" value="房東／屋主" /></div>
+              </div>
+              <div class="actions">
+                <button class="primary" onclick="runPragmatic()">生成語用情境卡</button>
+              </div>
+            </div>
+            <div id="pr-out" class="box"></div>
+          </div>
+        `;
+        window.runPragmatic = () => {
+          const scene = document.getElementById("pr-scene").value;
+          const role = document.getElementById("pr-role").value;
+          document.getElementById("pr-out").textContent =
+`情境：${scene}（對象：${role}）
+- 禮貌開場：您好，不好意思打擾，我想請問租房子的相關資訊。
+- 自然提問：請問這週哪一天方便看房子？客廳和廚房的設備大概有哪些呢？
+- 文化提醒：初次詢問先保持客氣與彈性，確認時間與空間細節後再約看屋，會比直接下指令更自然。`;
+        };
+        runPragmatic();
+      },
+
+      "error-check": () => {
+        stage.innerHTML = `
+          <div class="panel">
+            <h2>8. 偏誤與詞彙快速檢核小工具（進階 C）</h2>
+            <p class="lead">快速檢視課堂例句或學生偏誤句，提供句型提醒。</p>
+            <div class="input-area">
+              <label>輸入例句或偏誤句（每行一句）</label>
+              <textarea id="ec-input">客廳的左邊有一張沙發。
+*沙發有客廳的左邊。
+房東在客廳。</textarea>
+              <div class="actions">
+                <button class="primary" onclick="runErrorCheck()">開始檢核</button>
+              </div>
+            </div>
+            <div id="ec-out" class="light-box"></div>
+          </div>
+        `;
+        window.runErrorCheck = () => {
+          const lines = document.getElementById("ec-input").value.split("\n").map(s => s.trim()).filter(Boolean);
+          document.getElementById("ec-out").innerHTML = lines.map((line, i) => {
+            const hasStar = line.startsWith("*");
+            const note = hasStar
+              ? "偵測到偏誤標記（*）：若要表達某處有某物，通常使用「地方＋有＋人／東西」。"
+              : "語序清楚，可作為課堂示範或替換練習句。";
+            return `<div style="margin-bottom:8px;"><strong>第 ${i + 1} 句：</strong>${line}<br><span style="color:#5c6660;font-size:13.5px;">${note}</span></div>`;
+          }).join("");
+        };
+        runErrorCheck();
+      }
+    };
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const key = btn.dataset.tool;
+        if (TOOLS[key]) TOOLS[key]();
+      });
+    });
+
+    TOOLS["vocab-prompt"]();
+  </script>
+</body>
+</html>
